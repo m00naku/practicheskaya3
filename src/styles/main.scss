@@ -1,7 +1,8 @@
-@use 'variables' as *;
-@use 'mixins' as *;
 @use 'base';
 @use 'components/header';
 @use 'components/page-title';
 @use 'components/tabs';
 @use 'components/about';
+@use 'components/sidebar';
+@use 'components/catalog';
+@use 'components/request';

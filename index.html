@@ -2,93 +2,929 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Услуги и сервисы</title>
+    <meta
+      name="description"
+      content="CPS — услуги по диагностике и ремонту техники."
+    />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/img/logo.svg" />
+    <title>Услуги и сервисы — CPS</title>
   </head>
-
   <body>
     <div class="page">
-      <header class="header">
-        <button class="round-btn" aria-label="Меню">
-          <img src="/src/assets/img/icon-menu.svg" alt="" />
-        </button>
-        <span class="header__divider"></span>
-        <img class="header__logo" src="/src/assets/img/logo.svg" alt="CPS" />
-
-        <img class="header__logo" src="/src/assets/img/logo.svg" alt="CPS" />
-
-        <div class="header__contacts">
-          <button class="round-btn">
-            <img src="/src/assets/img/icon-phone.svg" alt="Позвонить" />
-          </button>
-          <button class="round-btn">
-            <img src="/src/assets/img/icon-chat.svg" alt="Чат" />
-          </button>
-          <button class="round-btn">
-            <img src="/src/assets/img/icon-user.svg" alt="Профиль" />
-          </button>
-        </div>
-
-        <div class="header__actions">
-          <a class="action" href="#">
-            <span class="action__label">Оставить заявку</span>
-            <span class="round-btn"
-              ><img src="/src/assets/img/icon-repair.svg" alt=""
-            /></span>
-          </a>
-          <a class="action" href="#">
-            <span class="action__label">Статус ремонта</span>
-            <span class="round-btn"
-              ><img src="/src/assets/img/icon-status.svg" alt=""
-            /></span>
-          </a>
-        </div>
-      </header>
-
-      <main class="content">
-        <h1 class="page-title">Услуги и сервисы</h1>
-
-        <nav class="tabs">
-          <a class="tabs__item tabs__item--active" href="#"
-            >Ремонтируемые бренды</a
+      <aside class="sidebar" id="site-menu" aria-label="Меню CPS" tabindex="-1">
+        <div class="sidebar__top">
+          <button
+            class="round-btn"
+            type="button"
+            aria-label="Закрыть меню"
+            data-close-menu
           >
-          <a class="tabs__item" href="#">Ремонтируемые устройства</a>
-          <a class="tabs__item" href="#">Цены на услуги</a>
-          <a class="tabs__item" href="#">Адреса сервисных центров</a>
-          <a class="tabs__item" href="#">Специальные цены</a>
-          <a class="tabs__item" href="#">Отзывы</a>
+            <img
+              src="/src/assets/img/icon-close.svg"
+              alt=""
+              width="20"
+              height="20"
+            />
+          </button>
+          <a class="sidebar__logo" href="#top" aria-label="CPS, главная"
+            ><img src="/src/assets/img/logo.svg" alt="" width="98" height="52"
+          /></a>
+          <button
+            class="round-btn"
+            type="button"
+            aria-label="Найти услугу"
+            data-find-service
+          >
+            <img
+              src="/src/assets/img/icon-search.svg"
+              alt=""
+              width="20"
+              height="20"
+            />
+          </button>
+        </div>
+        <form class="sidebar__search" id="sidebar-search" role="search" hidden>
+          <label class="request__field">
+            <span class="visually-hidden">Найти услугу</span>
+            <input
+              name="query"
+              placeholder="Найти услугу"
+              type="search"
+              required
+            />
+          </label>
+        </form>
+        <nav class="sidebar__nav" aria-label="Разделы сайта">
+          <a
+            class="sidebar__link sidebar__link--active"
+            href="#top"
+            aria-current="location"
+            >Ремонт техники</a
+          >
+          <a class="sidebar__link" href="#brands">Услуги и сервисы</a>
+          <a class="sidebar__link" href="#offer">Корпоративным клиентам</a>
+          <a class="sidebar__link" href="#devices">Продавцам техники</a>
+          <a class="sidebar__link" href="#offer">Партнёрам</a>
+          <a class="sidebar__link" href="#brands">Производителям</a>
+          <a class="sidebar__link" href="#contacts">Наши сервисные центры</a>
+          <a class="sidebar__link" href="#contacts">Контакты</a>
         </nav>
-
-        <section class="about">
-          <div class="about__text">
-            <p>
-              Мы являемся авторизованным сервисным центром по ремонту техники
-              Dell. Только у нас вы можете отремонтировать свой ноутбук Dell с
-              официальной гарантией производителя.
-            </p>
-            <p>
-              Мы успешно работаем с 1992 года и заслужили репутацию надежного
-              партнера, что подтверждает большое количество постоянных клиентов.
-            </p>
-            <a class="more" href="#">
+        <div class="sidebar__footer">
+          <div class="sidebar__contacts">
+            <button
+              class="round-btn"
+              type="button"
+              aria-label="Заказать звонок"
+              data-dialog="callback"
+            >
               <img
-                class="more__icon"
+                src="/src/assets/img/icon-phone.svg"
+                alt=""
+                width="20"
+                height="20"
+              />
+            </button>
+            <button
+              class="round-btn"
+              type="button"
+              aria-label="Обратная связь"
+              data-dialog="feedback"
+            >
+              <img
+                src="/src/assets/img/icon-chat.svg"
+                alt=""
+                width="20"
+                height="20"
+              />
+            </button>
+            <button
+              class="round-btn"
+              type="button"
+              aria-label="Задать вопрос по заявке"
+              data-dialog="feedback"
+              data-service="Вопрос по заявке"
+            >
+              <img
+                src="/src/assets/img/icon-user.svg"
+                alt=""
+                width="20"
+                height="20"
+              />
+            </button>
+          </div>
+          <div class="sidebar__details">
+            <a href="mailto:mail@cps.com">mail@cps.com</a>
+            <a href="tel:88008908900">8 800 890 8900</a>
+          </div>
+          <div class="sidebar__lang" aria-label="Язык сайта">RU</div>
+        </div>
+      </aside>
+      <div class="overlay" hidden></div>
+
+      <div class="page__body" id="top">
+        <header class="header">
+          <button
+            class="round-btn"
+            type="button"
+            aria-label="Открыть меню"
+            aria-controls="site-menu"
+            aria-expanded="false"
+            data-open-menu
+          >
+            <img
+              src="/src/assets/img/icon-menu.svg"
+              alt=""
+              width="20"
+              height="20"
+            />
+          </button>
+          <span
+            class="header__divider header__divider--tablet"
+            aria-hidden="true"
+          ></span>
+          <a class="header__logo" href="#top" aria-label="CPS, главная"
+            ><img src="/src/assets/img/logo.svg" alt="" width="98" height="52"
+          /></a>
+          <div class="header__contacts">
+            <button
+              class="round-btn"
+              type="button"
+              aria-label="Заказать звонок"
+              data-dialog="callback"
+            >
+              <img
+                src="/src/assets/img/icon-phone.svg"
+                alt=""
+                width="20"
+                height="20"
+              />
+            </button>
+            <button
+              class="round-btn"
+              type="button"
+              aria-label="Обратная связь"
+              data-dialog="feedback"
+            >
+              <img
+                src="/src/assets/img/icon-chat.svg"
+                alt=""
+                width="20"
+                height="20"
+              />
+            </button>
+            <button
+              class="round-btn"
+              type="button"
+              aria-label="Задать вопрос по заявке"
+              data-dialog="feedback"
+              data-service="Вопрос по заявке"
+            >
+              <img
+                src="/src/assets/img/icon-user.svg"
+                alt=""
+                width="20"
+                height="20"
+              />
+            </button>
+          </div>
+          <span class="header__divider" aria-hidden="true"></span>
+          <div class="header__actions">
+            <button
+              class="round-btn"
+              type="button"
+              aria-label="Оставить заявку"
+              data-dialog="feedback"
+            >
+              <img
+                src="/src/assets/img/icon-repair.svg"
+                alt=""
+                width="20"
+                height="20"
+              />
+            </button>
+            <button
+              class="round-btn"
+              type="button"
+              aria-label="Статус ремонта"
+              data-dialog="feedback"
+              data-service="Уточнение статуса ремонта"
+            >
+              <img
+                src="/src/assets/img/icon-status.svg"
+                alt=""
+                width="20"
+                height="20"
+              />
+            </button>
+          </div>
+        </header>
+
+        <main class="content">
+          <div class="content__heading">
+            <h1 class="page-title">Услуги и сервисы</h1>
+            <div class="content__actions">
+              <button class="action" type="button" data-dialog="feedback">
+                Оставить заявку
+                <span class="round-btn" aria-hidden="true"
+                  ><img
+                    src="/src/assets/img/icon-repair.svg"
+                    alt=""
+                    width="20"
+                    height="20"
+                /></span>
+              </button>
+              <button
+                class="action"
+                type="button"
+                data-dialog="feedback"
+                data-service="Уточнение статуса ремонта"
+              >
+                Статус ремонта
+                <span class="round-btn" aria-hidden="true"
+                  ><img
+                    src="/src/assets/img/icon-status.svg"
+                    alt=""
+                    width="20"
+                    height="20"
+                /></span>
+              </button>
+            </div>
+          </div>
+          <nav class="tabs" aria-label="Услуги и сервисы">
+            <a class="tabs__item tabs__item--active" href="#brands"
+              >Ремонтируемые бренды</a
+            >
+            <a class="tabs__item" href="#devices">Ремонтируемые устройства</a>
+            <a class="tabs__item" href="#prices">Цены на услуги</a>
+            <a class="tabs__item" href="#contacts">Адреса сервисных центров</a>
+            <a class="tabs__item" href="#offer">Специальные цены</a>
+            <a class="tabs__item" href="#feedback" data-dialog="feedback"
+              >Отзывы</a
+            >
+          </nav>
+          <section class="about" aria-label="О сервисе CPS">
+            <div class="about__text">
+              <p>
+                Мы являемся авторизованным сервисным центром по ремонту техники
+                Dell. Только у нас вы можете отремонтировать свой ноутбук Dell с
+                официальной гарантией производителя.
+              </p>
+              <p class="about__summary">
+                Мы успешно работаем с 1992 года и заслужили репутацию надёжного
+                партнёра, что подтверждает большое количество постоянных
+                клиентов.
+              </p>
+              <div id="about-more" hidden>
+                <p>
+                  Проводим диагностику, меняем комплектующие и восстанавливаем
+                  работоспособность устройств.
+                </p>
+              </div>
+              <button
+                class="disclosure"
+                type="button"
+                aria-controls="about-more"
+                aria-expanded="false"
+                data-about-toggle
+              >
+                <img
+                  src="/src/assets/img/icon-chevron.svg"
+                  alt=""
+                  width="20"
+                  height="20"
+                />
+                <span>Читать далее</span>
+              </button>
+            </div>
+            <img
+              class="about__image"
+              src="/src/assets/img/about.jpg"
+              alt="Вывеска сервисного центра CPS"
+            />
+          </section>
+
+          <section
+            class="catalog catalog--brands"
+            id="brands"
+            aria-labelledby="brands-heading"
+          >
+            <h2 class="section-title" id="brands-heading">
+              Ремонт техники различных брендов
+            </h2>
+
+            <div class="catalog__viewport swiper">
+              <ul class="catalog__items swiper-wrapper" id="brands-items">
+                <li class="catalog__item swiper-slide">
+                  <button
+                    class="service-card service-card--brand"
+                    type="button"
+                    data-dialog="feedback"
+                    data-service="Ремонт техники Lenovo"
+                    aria-label="Ремонт техники Lenovo"
+                  >
+                    <img
+                      class="service-card__logo"
+                      src="/src/assets/brands/lenovo.svg"
+                      alt=""
+                    />
+                    <span class="service-card__arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </button>
+                </li>
+                <li class="catalog__item swiper-slide">
+                  <button
+                    class="service-card service-card--brand"
+                    type="button"
+                    data-dialog="feedback"
+                    data-service="Ремонт техники SAMSUNG"
+                    aria-label="Ремонт техники SAMSUNG"
+                  >
+                    <img
+                      class="service-card__logo"
+                      src="/src/assets/brands/samsung.svg"
+                      alt=""
+                    />
+                    <span class="service-card__arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </button>
+                </li>
+                <li class="catalog__item swiper-slide">
+                  <button
+                    class="service-card service-card--brand"
+                    type="button"
+                    data-dialog="feedback"
+                    data-service="Ремонт техники Apple"
+                    aria-label="Ремонт техники Apple"
+                  >
+                    <img
+                      class="service-card__logo service-card__logo--symbol"
+                      src="/src/assets/brands/apple.svg"
+                      alt=""
+                    />
+                    <span class="service-card__arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </button>
+                </li>
+                <li class="catalog__item swiper-slide">
+                  <button
+                    class="service-card service-card--brand"
+                    type="button"
+                    data-dialog="feedback"
+                    data-service="Ремонт техники ViewSonic"
+                    aria-label="Ремонт техники ViewSonic"
+                  >
+                    <img
+                      class="service-card__logo service-card__logo--wide"
+                      src="/src/assets/brands/viewsonic.svg"
+                      alt=""
+                    />
+                    <span class="service-card__arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </button>
+                </li>
+                <li class="catalog__item swiper-slide">
+                  <button
+                    class="service-card service-card--brand"
+                    type="button"
+                    data-dialog="feedback"
+                    data-service="Ремонт техники BOSCH"
+                    aria-label="Ремонт техники BOSCH"
+                  >
+                    <img
+                      class="service-card__logo service-card__logo--wide"
+                      src="/src/assets/brands/bosch.svg"
+                      alt=""
+                    />
+                    <span class="service-card__arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </button>
+                </li>
+                <li class="catalog__item swiper-slide">
+                  <button
+                    class="service-card service-card--brand"
+                    type="button"
+                    data-dialog="feedback"
+                    data-service="Ремонт техники hp"
+                    aria-label="Ремонт техники hp"
+                  >
+                    <img
+                      class="service-card__logo service-card__logo--symbol"
+                      src="/src/assets/brands/hp.svg"
+                      alt=""
+                    />
+                    <span class="service-card__arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </button>
+                </li>
+                <li class="catalog__item swiper-slide">
+                  <button
+                    class="service-card service-card--brand"
+                    type="button"
+                    data-dialog="feedback"
+                    data-service="Ремонт техники acer"
+                    aria-label="Ремонт техники acer"
+                  >
+                    <img
+                      class="service-card__logo"
+                      src="/src/assets/brands/acer.svg"
+                      alt=""
+                    />
+                    <span class="service-card__arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </button>
+                </li>
+                <li class="catalog__item swiper-slide">
+                  <button
+                    class="service-card service-card--brand"
+                    type="button"
+                    data-dialog="feedback"
+                    data-service="Ремонт техники SONY"
+                    aria-label="Ремонт техники SONY"
+                  >
+                    <img
+                      class="service-card__logo"
+                      src="/src/assets/brands/sony.svg"
+                      alt=""
+                    />
+                    <span class="service-card__arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </button>
+                </li>
+                <li class="catalog__item swiper-slide">
+                  <button
+                    class="service-card service-card--brand"
+                    type="button"
+                    data-dialog="feedback"
+                    data-service="Ремонт техники DELL"
+                    aria-label="Ремонт техники DELL"
+                  >
+                    <img
+                      class="service-card__logo service-card__logo--symbol"
+                      src="/src/assets/brands/dell.svg"
+                      alt=""
+                    />
+                    <span class="service-card__arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </button>
+                </li>
+                <li class="catalog__item swiper-slide">
+                  <button
+                    class="service-card service-card--brand"
+                    type="button"
+                    data-dialog="feedback"
+                    data-service="Ремонт техники ASUS"
+                    aria-label="Ремонт техники ASUS"
+                  >
+                    <img
+                      class="service-card__logo"
+                      src="/src/assets/brands/asus.svg"
+                      alt=""
+                    />
+                    <span class="service-card__arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </button>
+                </li>
+                <li class="catalog__item swiper-slide">
+                  <button
+                    class="service-card service-card--brand"
+                    type="button"
+                    data-dialog="feedback"
+                    data-service="Ремонт техники LG"
+                    aria-label="Ремонт техники LG"
+                  >
+                    <img
+                      class="service-card__logo service-card__logo--symbol"
+                      src="/src/assets/brands/lg.svg"
+                      alt=""
+                    />
+                    <span class="service-card__arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <div class="catalog__pagination swiper-pagination"></div>
+
+            <button
+              class="disclosure catalog__toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="brands-items"
+              hidden
+            >
+              <img
                 src="/src/assets/img/icon-chevron.svg"
                 alt=""
+                width="20"
+                height="20"
               />
-              Читать далее
-            </a>
+              <span>Показать все</span>
+            </button>
+          </section>
+
+          <section
+            class="catalog catalog--devices"
+            id="devices"
+            aria-labelledby="devices-heading"
+          >
+            <h2 class="section-title" id="devices-heading">
+              Ремонт различных видов техники
+            </h2>
+
+            <div class="catalog__viewport swiper">
+              <ul class="catalog__items swiper-wrapper" id="devices-items">
+                <li class="catalog__item swiper-slide">
+                  <button
+                    class="service-card service-card--device"
+                    type="button"
+                    data-dialog="feedback"
+                    data-service="Ремонт · Ноутбуки"
+                  >
+                    Ноутбуки
+                    <span class="service-card__arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </button>
+                </li>
+                <li class="catalog__item swiper-slide">
+                  <button
+                    class="service-card service-card--device"
+                    type="button"
+                    data-dialog="feedback"
+                    data-service="Ремонт · Планшеты"
+                  >
+                    Планшеты
+                    <span class="service-card__arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </button>
+                </li>
+                <li class="catalog__item swiper-slide">
+                  <button
+                    class="service-card service-card--device"
+                    type="button"
+                    data-dialog="feedback"
+                    data-service="Ремонт · ПК"
+                  >
+                    ПК
+                    <span class="service-card__arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </button>
+                </li>
+                <li class="catalog__item swiper-slide">
+                  <button
+                    class="service-card service-card--device"
+                    type="button"
+                    data-dialog="feedback"
+                    data-service="Ремонт · Мониторы"
+                  >
+                    Мониторы
+                    <span class="service-card__arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </button>
+                </li>
+                <li class="catalog__item swiper-slide">
+                  <button
+                    class="service-card service-card--device"
+                    type="button"
+                    data-dialog="feedback"
+                    data-service="Ремонт · Смартфоны"
+                  >
+                    Смартфоны
+                    <span class="service-card__arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </button>
+                </li>
+                <li class="catalog__item swiper-slide">
+                  <button
+                    class="service-card service-card--device"
+                    type="button"
+                    data-dialog="feedback"
+                    data-service="Ремонт · Принтеры"
+                  >
+                    Принтеры
+                    <span class="service-card__arrow" aria-hidden="true"
+                      >›</span
+                    >
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <div class="catalog__pagination swiper-pagination"></div>
+
+            <button
+              class="disclosure catalog__toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="devices-items"
+              hidden
+            >
+              <img
+                src="/src/assets/img/icon-chevron.svg"
+                alt=""
+                width="20"
+                height="20"
+              />
+              <span>Показать все</span>
+            </button>
+          </section>
+
+          <section
+            class="catalog catalog--prices"
+            id="prices"
+            aria-labelledby="prices-heading"
+          >
+            <h2 class="section-title" id="prices-heading">Цены на услуги</h2>
+            <div class="rates-head" aria-hidden="true">
+              <span>Ремонтные услуги</span><span>Цена</span><span>Срок</span>
+            </div>
+            <div class="catalog__viewport swiper">
+              <ul class="catalog__items swiper-wrapper" id="prices-items">
+                <li class="catalog__item swiper-slide">
+                  <div class="rate">
+                    <dl class="rate__details">
+                      <div>
+                        <dt>Ремонтные услуги</dt>
+                        <dd>Диагностика</dd>
+                      </div>
+                      <div>
+                        <dt>Цена</dt>
+                        <dd>Бесплатно</dd>
+                      </div>
+                      <div>
+                        <dt>Срок</dt>
+                        <dd>30 мин</dd>
+                      </div>
+                    </dl>
+                    <button
+                      class="pill rate__order"
+                      type="button"
+                      data-dialog="callback"
+                      data-service="Диагностика"
+                      aria-label="Заказать: Диагностика"
+                    >
+                      Заказать <span aria-hidden="true">›</span>
+                    </button>
+                  </div>
+                </li>
+                <li class="catalog__item swiper-slide">
+                  <div class="rate">
+                    <dl class="rate__details">
+                      <div>
+                        <dt>Ремонтные услуги</dt>
+                        <dd>Замена дисплея</dd>
+                      </div>
+                      <div>
+                        <dt>Цена</dt>
+                        <dd>1 000 ₽</dd>
+                      </div>
+                      <div>
+                        <dt>Срок</dt>
+                        <dd>30–120 мин</dd>
+                      </div>
+                    </dl>
+                    <button
+                      class="pill rate__order"
+                      type="button"
+                      data-dialog="callback"
+                      data-service="Замена дисплея"
+                      aria-label="Заказать: Замена дисплея"
+                    >
+                      Заказать <span aria-hidden="true">›</span>
+                    </button>
+                  </div>
+                </li>
+                <li class="catalog__item swiper-slide">
+                  <div class="rate">
+                    <dl class="rate__details">
+                      <div>
+                        <dt>Ремонтные услуги</dt>
+                        <dd>Замена полифонического динамика</dd>
+                      </div>
+                      <div>
+                        <dt>Цена</dt>
+                        <dd>1 000 ₽</dd>
+                      </div>
+                      <div>
+                        <dt>Срок</dt>
+                        <dd>30–120 мин</dd>
+                      </div>
+                    </dl>
+                    <button
+                      class="pill rate__order"
+                      type="button"
+                      data-dialog="callback"
+                      data-service="Замена полифонического динамика"
+                      aria-label="Заказать: Замена полифонического динамика"
+                    >
+                      Заказать <span aria-hidden="true">›</span>
+                    </button>
+                  </div>
+                </li>
+                <li class="catalog__item swiper-slide">
+                  <div class="rate">
+                    <dl class="rate__details">
+                      <div>
+                        <dt>Ремонтные услуги</dt>
+                        <dd>Тестирование с выдачей технического заключения</dd>
+                      </div>
+                      <div>
+                        <dt>Цена</dt>
+                        <dd>1 000 ₽</dd>
+                      </div>
+                      <div>
+                        <dt>Срок</dt>
+                        <dd>30–120 мин</dd>
+                      </div>
+                    </dl>
+                    <button
+                      class="pill rate__order"
+                      type="button"
+                      data-dialog="callback"
+                      data-service="Тестирование с выдачей технического заключения"
+                      aria-label="Заказать: Тестирование с выдачей технического заключения"
+                    >
+                      Заказать <span aria-hidden="true">›</span>
+                    </button>
+                  </div>
+                </li>
+                <li class="catalog__item swiper-slide">
+                  <div class="rate">
+                    <dl class="rate__details">
+                      <div>
+                        <dt>Ремонтные услуги</dt>
+                        <dd>Замена программного обеспечения</dd>
+                      </div>
+                      <div>
+                        <dt>Цена</dt>
+                        <dd>1 000 ₽</dd>
+                      </div>
+                      <div>
+                        <dt>Срок</dt>
+                        <dd>30–120 мин</dd>
+                      </div>
+                    </dl>
+                    <button
+                      class="pill rate__order"
+                      type="button"
+                      data-dialog="callback"
+                      data-service="Замена программного обеспечения"
+                      aria-label="Заказать: Замена программного обеспечения"
+                    >
+                      Заказать <span aria-hidden="true">›</span>
+                    </button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="catalog__pagination swiper-pagination"></div>
+          </section>
+
+          <section
+            class="offer"
+            id="offer"
+            aria-label="Коммерческое предложение"
+          >
+            <p>
+              Цены указаны за одну услугу. Для постоянных клиентов и организаций
+              действуют индивидуальные условия.
+            </p>
+            <button
+              type="button"
+              class="offer__link"
+              data-dialog="feedback"
+              data-service="Коммерческое предложение"
+            >
+              Получить коммерческое предложение
+              <span aria-hidden="true">›</span>
+            </button>
+          </section>
+        </main>
+        <footer class="footer" id="contacts">
+          <span>© CPS · Учебный проект</span>
+          <div class="footer__contacts">
+            <a href="mailto:mail@cps.com">mail@cps.com</a>
+            <a href="tel:88008908900">8 800 890 8900</a>
           </div>
-          <img
-            class="about__image"
-            src="/src/assets/img/about.jpg"
-            alt="Вывеска CPS"
-          />
-        </section>
-      </main>
+          <button type="button" class="footer__button" data-dialog="feedback">
+            Связаться с сервисом
+          </button>
+        </footer>
+      </div>
     </div>
 
+    <dialog class="request" id="callback" aria-labelledby="callback-heading">
+      <button
+        class="round-btn request__close"
+        type="button"
+        aria-label="Закрыть"
+        data-close-dialog
+      >
+        <img
+          src="/src/assets/img/icon-close.svg"
+          alt=""
+          width="20"
+          height="20"
+        />
+      </button>
+      <h2 class="request__title" id="callback-heading">Заказать звонок</h2>
+      <p class="request__service" hidden></p>
+      <form class="request__form" method="dialog">
+        <label class="request__field">
+          <span class="visually-hidden">Телефон</span>
+          <input
+            name="phone"
+            placeholder="Телефон"
+            type="tel"
+            autocomplete="tel"
+            required
+            autofocus
+          />
+        </label>
+        <p class="request__note">Учебная форма. Данные не отправляются.</p>
+        <button class="pill request__submit" type="submit">
+          Отправить <span aria-hidden="true">›</span>
+        </button>
+      </form>
+    </dialog>
+
+    <dialog class="request" id="feedback" aria-labelledby="feedback-heading">
+      <button
+        class="round-btn request__close"
+        type="button"
+        aria-label="Закрыть"
+        data-close-dialog
+      >
+        <img
+          src="/src/assets/img/icon-close.svg"
+          alt=""
+          width="20"
+          height="20"
+        />
+      </button>
+      <h2 class="request__title" id="feedback-heading">Обратная связь</h2>
+      <p class="request__service" hidden></p>
+      <form class="request__form" method="dialog">
+        <label class="request__field">
+          <span class="visually-hidden">Имя</span>
+          <input
+            name="name"
+            placeholder="Имя"
+            autocomplete="name"
+            required
+            autofocus
+          />
+        </label>
+        <label class="request__field">
+          <span class="visually-hidden">Телефон</span>
+          <input
+            name="phone"
+            placeholder="Телефон"
+            type="tel"
+            autocomplete="tel"
+          />
+        </label>
+        <label class="request__field">
+          <span class="visually-hidden">Электронная почта</span>
+          <input
+            name="email"
+            placeholder="Электронная почта"
+            type="email"
+            autocomplete="email"
+            required
+          />
+        </label>
+        <label class="request__field"
+          ><span class="visually-hidden">Сообщение</span
+          ><textarea
+            name="message"
+            rows="4"
+            placeholder="Сообщение"
+            required
+          ></textarea>
+        </label>
+        <p class="request__note">Учебная форма. Данные не отправляются.</p>
+        <button class="pill request__submit" type="submit">
+          Отправить <span aria-hidden="true">›</span>
+        </button>
+      </form>
+    </dialog>
+    <output class="notice" role="status" hidden></output>
     <script type="module" src="/src/js/main.js"></script>
   </body>
 </html>

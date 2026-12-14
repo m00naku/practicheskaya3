@@ -1,43 +1,35 @@
 @use '../variables' as *;
-@use '../mixins' as *;
 
 .tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px 24px;
-  margin-bottom: 32px;
-
-  @include tablet {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
-  }
+  gap: 4px;
+  overflow-x: auto;
+  padding: 3px var(--gutter);
+  scrollbar-width: thin;
 
   &__item {
     flex-shrink: 0;
-    padding: 12px 24px;
-    border: 3px solid transparent;
-    border-radius: 8px;
+    padding: 8px 14px;
+    border: 2px solid transparent;
+    border-radius: 6px;
     color: $color-muted;
-    font-size: 20px;
+    line-height: 24px;
     text-decoration: none;
+    white-space: nowrap;
 
-    &:focus {
-      outline: none;
-    }
-
-    &:focus-visible {
-      outline: 2px solid $color-mint;
+    &:hover {
+      color: $color-text;
     }
 
     &--active {
-      border-color: $color-mint;
-      color: $color-text;
+      border-color: #b8ffec;
       background: #fff;
     }
+  }
+}
+
+@media (min-width: $desktop) {
+  .tabs {
+    flex-wrap: wrap;
   }
 }

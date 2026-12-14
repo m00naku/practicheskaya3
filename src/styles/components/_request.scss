@@ -1,0 +1,100 @@
+@use '../variables' as *;
+
+.request {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, 440px);
+  height: 100%;
+  max-width: none;
+  max-height: 100%;
+  margin: 0;
+  overflow: auto;
+  padding: 24px 16px;
+  border: 0;
+  background: #fff;
+  color: $color-text;
+  box-shadow: -12px 0 44px rgb(14 24 80 / 14%);
+
+  &::backdrop {
+    background: rgb(255 255 255 / 84%);
+  }
+
+  &__title {
+    position: relative;
+    margin: 24px 0;
+    font-size: 24px;
+    line-height: 1.35;
+
+    &::before {
+      position: absolute;
+      inset: 0 auto 0 -16px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: $color-mint;
+      content: '';
+    }
+  }
+
+  &__service {
+    margin-top: -12px;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__field {
+    input,
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      border: 1px solid #d5d5d9;
+      border-radius: 8px;
+      background: #fff;
+      color: $color-text;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+  }
+
+  &__note {
+    margin: 0;
+    color: $color-muted;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  &__submit {
+    align-self: flex-end;
+  }
+}
+
+.notice {
+  position: fixed;
+  z-index: 30;
+  inset: auto 16px 16px auto;
+  max-width: min(calc(100vw - 32px), 380px);
+  padding: 14px 16px;
+  border: 1px solid $color-separator;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 36px rgb(14 24 80 / 16%);
+  font-size: 14px;
+}
+
+@media (min-width: $tablet) {
+  .request {
+    padding: 24px 32px;
+
+    &__title::before {
+      left: -32px;
+    }
+  }
+}

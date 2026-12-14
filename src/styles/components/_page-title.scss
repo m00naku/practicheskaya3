@@ -1,19 +1,25 @@
 @use '../variables' as *;
 
 .page-title {
-  margin: 0 0 24px;
-  padding-left: 24px;
-  font-size: 40px;
-  font-weight: 800;
   position: relative;
+  margin: 24px 0;
+  font-size: 28px;
+  line-height: 40px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
 
   &::before {
-    content: '';
     position: absolute;
+    inset: 0 auto 0 calc(-1 * var(--gutter));
     width: 4px;
-    height: 40px;
-    margin-right: 16px;
+    border-radius: 0 4px 4px 0;
     background: $color-mint;
-    left: 0;
+    content: '';
+  }
+}
+
+@media (min-width: $wide) {
+  .page-title {
+    margin: 36px 0 8px;
   }
 }
